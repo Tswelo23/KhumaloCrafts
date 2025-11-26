@@ -1,69 +1,62 @@
-Khumalo Craft E-commerce Platform  
+# Khumalo Craft E-commerce Platform  
 
-Welcome to the Khumalo Craft E-commerce Platform, an ASP.NET Core-based web application designed to be a vibrant online marketplace for handcrafted goods. This platform is built to deliver an exceptional shopping experience while allowing administrators to effectively manage products and orders. It is optimized for security, scalability, and responsiveness to ensure outstanding performance across all devices.
+Welcome to the Khumalo Craft E-commerce Platform, an ASP.NET Core-based web application designed to showcase handcrafted goods from local artisans. This platform serves as a beautiful online catalog where customers can browse products and inquire about purchases directly.
 
-Project Overview  
+## Project Overview  
 The Khumalo Craft E-commerce Platform aims to:  
-- Connect artisans with customers through a user-friendly online shopping experience.  
-- Provide an intuitive administrative panel for efficient product and order management.  
-- Prioritize seamless navigation, secure transactions, and a consistent design.  
+- Showcase artisan products in an elegant online catalog  
+- Provide customers with product information and direct inquiry options  
+- Offer a seamless browsing experience across all devices  
+- Connect customers with artisans through direct communication  
 
-Features  
-Homepage & Navigation  
-- Display featured products prominently.  
-- Quick access to key sections like *Home*, *About Us*, and *Contact Us*.  
-- A responsive navigation bar that works effortlessly across desktop and mobile devices.  
+## Features  
 
-Product Management  
-- Admin interface to add, update, and delete products.  
-- Each product entry includes details such as name, description, image, and price.  
+### Product Browsing  
+- **View Products:** Browse through beautifully displayed handcrafted items  
+- **Product Details:** View detailed information including descriptions, prices, and images  
+- **Product Inquiry:** Direct contact option for customers interested in specific items  
 
-User Authentication  
-- User registration, login, and profile management.  
-- Role-based permissions for administrators and customers.  
+### Product Display  
+- Responsive product grid layout  
+- High-quality image displays  
+- Detailed product descriptions and pricing in South African Rands (R)  
+- Organized by categories and artisan information  
 
-Shopping Cart & Checkout  
-- Add items to the cart, review them, and proceed to a secure checkout process.  
-- Integrated payment gateway support for smooth and secure transactions.  
+### Responsive Design  
+- Optimized layouts for desktop, tablet, and mobile viewing  
+- Consistent user experience across all devices  
 
-Responsive Design  
-- Optimized layouts for desktop, tablet, and mobile viewing.  
+### Direct Customer Connection  
+- Contact forms for product inquiries  
+- Workshop visit scheduling  
+- Custom order requests  
 
-SEO & Accessibility
-- SEO-optimized URLs and metadata to boost search engine rankings.  
-- Accessibility features to ensure the platform is usable by everyone.  
+## Technology Stack  
 
-Technology Stack  
+- **Framework:** ASP.NET Core  
+- **Database:** Entity Framework Core, SQL Server  
+- **Frontend:** HTML, CSS, JavaScript, Bootstrap  
+- **Programming Language:** C#  
+- **Hosting:** Azure App Services  
+- **Database:** Azure SQL  
 
-- Framework: ASP.NET Core  
-- Database: Entity Framework Core, SQL Server  
-- Frontend: HTML, CSS, JavaScript, Bootstrap  
-- Programming Language: C#  
+## Live Website  
+Explore our handcrafted collection: [Khumalo Crafts Live Website](https://ecom20251126133324-ajfwcwh6esb9cdec.canadacentral-01.azurewebsites.net/)
 
-Getting Started  
-Follow these steps to run the project locally:  
+## Current Functionality  
+- ✅ Product catalog browsing  
+- ✅ Product detail views  
+- ✅ Direct inquiry system  
+- ✅ Responsive design  
+- ✅ Price display in South African Rands  
+- ✅ Azure deployment  
 
-1. Clone the Repository:  
-   ```bash  
-   git clone <repository_url>  
- 
-2. Navigate to the Project Directory:  
-   bash  
-   cd KhumaloCraftEcommerce  
-   
-3. Restore Dependencies:  
-   bash  
-   dotnet restore  
-   
-4. Update the Database:  
-   bash  
-   dotnet ef database update  
-   
-5. Run the Application:  
-   bash  
-   dotnet run  
-   
-6. Open the Application:  
+## Future Enhancements  
+- Shopping cart functionality  
+- User authentication system  
+- Online payment integration  
+- Order management system  
+- Admin product management panel  
 
-License  
+## License  
 This project is licensed under the **MIT License**. See the `LICENSE` file for more details.
