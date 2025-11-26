@@ -1,0 +1,319 @@
+﻿@model Ecom.Models.Product
+
+@{
+    ViewData["Title"] = $"{Model.Name} - Khumalo Crafts";
+}
+
+<!-- Product Details Hero -->
+<section class="product-detail-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/Product">Our Work</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Details Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Product Images -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="product-image-main">
+                    <img src="@Model.ImageUrl" class="img-fluid rounded-3 shadow" alt="@Model.Name">
+                    <div class="product-badge">Handcrafted</div>
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="product-info">
+                    <h1 class="display-5 fw-bold mb-3" style="color: #8B4513;">@Model.Name</h1>
+
+                    <div class="price-section mb-4">
+                        <span class="price-tag-large">@Model.Price.ToString("C")</span>
+                    </div>
+
+                    <div class="product-description mb-4">
+                        <h4 class="fw-semibold mb-3">About This Piece</h4>
+                        <p class="fs-5 text-muted">@Model.Discription</p>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features mb-4">
+                        <h5 class="fw-semibold mb-3">Craftsmanship Details</h5>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-tree text-primary me-2"></i>
+                                    <span>Sustainably Sourced Wood</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-hand-index text-primary me-2"></i>
+                                    <span>Hand Carved & Finished</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-shield-check text-primary me-2"></i>
+                                    <span>Quality Guaranteed</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-truck text-primary me-2"></i>
+                                    <span>Carefully Packaged</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons mb-4">
+                        <div class="d-grid gap-3">
+                            <a href="/Home/ContactUs" class="btn btn-primary btn-lg py-3">
+                                <i class="bi bi-chat-dots me-2"></i>Inquire About This Piece
+                            </a>
+                            <a href="/Products" class="btn btn-outline-primary btn-lg py-3">
+                                <i class="bi bi-arrow-left me-2"></i>Back to All Products
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="additional-info">
+                        <div class="info-item">
+                            <i class="bi bi-clock text-primary me-2"></i>
+                            <span>Custom orders typically take 2-4 weeks</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-geo-alt text-primary me-2"></i>
+                            <span>Made in our Pretoria workshop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Information Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-3" style="color: #8B4513;">About Our Craftsmanship</h2>
+                <p class="lead text-muted">Learn what makes our wooden pieces special</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center">
+                    <div class="info-icon mb-3">
+                        <i class="bi bi-tree"></i>
+                    </div>
+                    <h5>Wood Selection</h5>
+                    <p class="text-muted">We carefully select each piece of wood for its grain, texture, and sustainability, ensuring both beauty and environmental responsibility.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center">
+                    <div class="info-icon mb-3">
+                        <i class="bi bi-hammer"></i>
+                    </div>
+                    <h5>Traditional Techniques</h5>
+                    <p class="text-muted">Our artisans use time-honored woodworking techniques combined with modern precision to create pieces that stand the test of time.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center">
+                    <div class="info-icon mb-3">
+                        <i class="bi bi-brush"></i>
+                    </div>
+                    <h5>Finishing Touches</h5>
+                    <p class="text-muted">Each piece receives multiple layers of natural finish, hand-sanded between coats to achieve a smooth, durable surface that highlights the wood's natural beauty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start text-white" data-aos="fade-right">
+                <h3 class="display-6 fw-bold mb-3">Ready to Make It Yours?</h3>
+                <p class="lead mb-4">Contact us to discuss availability, customizations, or to schedule a workshop visit.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end" data-aos="fade-left">
+                <a href="/Home/ContactUs" class="btn btn-light btn-lg px-4">
+                    <i class="bi bi-telephone me-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Product Detail Hero */
+    .product-detail-hero {
+        padding: 120px 0 0;
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+
+    .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+    .breadcrumb-item.active {
+        color: var(--text-light);
+    }
+
+    /* Product Image */
+    .product-image-main {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+        .product-image-main img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+    .product-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(135deg, var(--gold), var(--accent-color));
+        color: white;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    /* Product Info */
+    .price-tag-large {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 1.5rem;
+        display: inline-block;
+    }
+
+    .product-features .feature-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+
+    .additional-info .info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        color: var(--text-light);
+    }
+
+    /* Info Icons */
+    .info-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    /* Action Buttons */
+    .action-buttons .btn {
+        border-radius: 15px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .action-buttons .btn:hover {
+            transform: translateY(-2px);
+        }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .product-detail-hero {
+            padding: 100px 0 0;
+        }
+
+        .product-image-main img {
+            height: 300px;
+        }
+
+        .display-5 {
+            font-size: 2rem;
+        }
+
+        .action-buttons .btn {
+            padding: 12px 20px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .product-features .row {
+            flex-direction: column;
+        }
+
+        .product-features .col-sm-6 {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add image zoom effect
+        const productImage = document.querySelector('.product-image-main img');
+        if (productImage) {
+            productImage.addEventListener('click', function() {
+                this.classList.toggle('zoomed');
+            });
+        }
+    });
+</script>

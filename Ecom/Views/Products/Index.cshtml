@@ -1,0 +1,349 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Our Craftwork - Khumalo Crafts";
+}
+
+<!-- Hero Section -->
+<section class="products-hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-60">
+            <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                <h1 class="display-3 fw-bold mb-4 text-white">Our Craftwork</h1>
+                <p class="lead fs-4 text-white">Handcrafted Wooden Masterpieces, Each with a Story to Tell</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Grid -->
+<section class="py-5">
+    <div class="container">
+        <!-- Products Header -->
+        <div class="row mb-5" data-aos="fade-up">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-3" style="color: #8B4513;">Our Products</h2>
+                <p class="lead text-muted">Discover our collection of handcrafted wooden pieces</p>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="row g-4" id="productsGrid">
+            @foreach (var item in Model.Take(6))
+            {
+                <div class="col-xl-4 col-lg-6 mb-4" data-aos="fade-up">
+                    <div class="card product-card h-100 border-0 shadow-lg">
+                        <div class="product-image-container">
+                            <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name">
+                            <div class="product-badge">Handcrafted</div>
+                            <div class="product-overlay">
+                                <a href="#" class="btn btn-light btn-sm quick-view" data-product-id="@item.Id">
+                                    <i class="bi bi-eye me-1"></i>Quick View
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold" style="color: #8B4513;">@item.Name</h5>
+                                <span class="price-tag">@item.Price.ToString("C")</span>
+                            </div>
+
+                            <p class="card-text text-muted mb-3">@item.Discription</p>
+
+                            <div class="product-features mb-3">
+                                <span class="feature-badge">
+                                    <i class="bi bi-tree me-1"></i>Sustainably Sourced Wood
+                                </span>
+                                <span class="feature-badge">
+                                    <i class="bi bi-hand-index me-1"></i>Hand Carved
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 pt-0">
+                            <div class="d-grid gap-2">
+                                <a class="btn btn-outline-primary btn-lg" asp-action="Details" asp-controller="Products" asp-route-id="@item.Id">
+                                    <i class="bi bi-info-circle me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- No Products Message -->
+        @if (!Model.Any())
+        {
+            <div class="row">
+                <div class="col-12 text-center" data-aos="fade-up">
+                    <div class="empty-state">
+                        <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                        <h3 class="text-muted">No Products Available</h3>
+                        <p class="text-muted mb-4">We're currently preparing our next collection of handcrafted pieces.</p>
+                        <a asp-action="Create" asp-controller="Products" class="btn btn-primary btn-lg">
+                            <i class="bi bi-plus-circle me-2"></i>Add First Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-3" style="color: #8B4513;">Why Choose Our Wood Crafts?</h2>
+                <p class="lead text-muted">Every piece tells a story of tradition, quality, and craftsmanship</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-tree"></i>
+                    </div>
+                    <h5>Sustainable Materials</h5>
+                    <p class="text-muted">All our wood is ethically sourced from sustainable forests, ensuring minimal environmental impact.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-hand-thumbs-up"></i>
+                    </div>
+                    <h5>Expert Craftsmanship</h5>
+                    <p class="text-muted">Each piece is meticulously handcrafted by skilled artisans with years of experience.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                    <h5>Lifetime Quality</h5>
+                    <p class="text-muted">Built to last generations, our wooden crafts come with a commitment to enduring quality.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start text-white" data-aos="fade-right">
+                <h3 class="display-6 fw-bold mb-3">Interested in Our Crafts?</h3>
+                <p class="lead mb-4">Visit our workshop or contact us to discuss custom orders and available pieces.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end" data-aos="fade-left">
+                <a href="/Home/ContactUs" class="btn btn-light btn-lg px-4">
+                    <i class="bi bi-chat-dots me-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Floating Action Button -->
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="floating-action">
+        <a asp-action="Create" asp-controller="Products" class="btn btn-primary btn-lg floating-btn">
+            <i class="bi bi-plus"></i>
+            <span class="btn-text">Add Product</span>
+        </a>
+    </div>
+}
+
+<style>
+    /* Products Hero Section */
+    .products-hero-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        padding: 160px 0 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .products-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.15) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(244, 164, 96, 0.15) 0%, transparent 50%);
+        }
+
+    .min-vh-60 {
+        min-height: 60vh;
+    }
+
+    /* Product Cards */
+    .product-card {
+        transition: all 0.3s ease;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+    .product-image-container {
+        position: relative;
+        overflow: hidden;
+        height: 250px;
+    }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+    .product-card:hover .product-image-container img {
+        transform: scale(1.05);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: linear-gradient(135deg, var(--gold), var(--accent-color));
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .product-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover .product-overlay {
+        opacity: 1;
+    }
+
+    .price-tag {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .product-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .feature-badge {
+        background: #f8f9fa;
+        color: var(--text-dark);
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        border: 1px solid #e9ecef;
+    }
+
+    /* Feature Icons */
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        color: white;
+        font-size: 2rem;
+    }
+
+    /* Floating Action Button */
+    .floating-action {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+    }
+
+    .floating-btn {
+        border-radius: 50px;
+        padding: 15px 25px;
+        box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .floating-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.4);
+        }
+
+    .btn-text {
+        display: inline;
+    }
+
+    /* Empty State */
+    .empty-state {
+        padding: 60px 20px;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .products-hero-section {
+            padding: 140px 0 60px;
+        }
+
+        .display-3 {
+            font-size: 2.5rem;
+        }
+
+        .btn-text {
+            display: none;
+        }
+
+        .floating-btn {
+            padding: 15px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Quick view functionality
+        const quickViewButtons = document.querySelectorAll('.quick-view');
+        quickViewButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.getAttribute('data-product-id');
+                // Redirect to details page
+                window.location.href = `/Products/Details/${productId}`;
+            });
+        });
+    });
+</script>
