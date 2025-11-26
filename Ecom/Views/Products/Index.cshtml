@@ -46,7 +46,7 @@
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <h5 class="card-title fw-bold" style="color: #8B4513;">@item.Name</h5>
-                                <span class="price-tag">@item.Price.ToString("C")</span>
+                                <span class="price-tag">R @item.Price.ToString("N2")</span>
                             </div>
 
                             <p class="card-text text-muted mb-3">@item.Discription</p>
@@ -82,8 +82,9 @@
                         <i class="bi bi-inbox display-1 text-muted mb-3"></i>
                         <h3 class="text-muted">No Products Available</h3>
                         <p class="text-muted mb-4">We're currently preparing our next collection of handcrafted pieces.</p>
-                        <a asp-action="Create" asp-controller="Products" class="btn btn-primary btn-lg">
-                            <i class="bi bi-plus-circle me-2"></i>Add First Product
+                        <!-- REMOVED the "Add First Product" button -->
+                        <a href="/Home/ContactUs" class="btn btn-primary btn-lg">
+                            <i class="bi bi-chat-dots me-2"></i>Contact Us
                         </a>
                     </div>
                 </div>
@@ -150,16 +151,7 @@
     </div>
 </section>
 
-<!-- Floating Action Button -->
-@if (User.Identity.IsAuthenticated)
-{
-    <div class="floating-action">
-        <a asp-action="Create" asp-controller="Products" class="btn btn-primary btn-lg floating-btn">
-            <i class="bi bi-plus"></i>
-            <span class="btn-text">Add Product</span>
-        </a>
-    </div>
-}
+<!-- REMOVED Floating Action Button for adding products -->
 
 <style>
     /* Products Hero Section */
@@ -281,33 +273,6 @@
         font-size: 2rem;
     }
 
-    /* Floating Action Button */
-    .floating-action {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        z-index: 1000;
-    }
-
-    .floating-btn {
-        border-radius: 50px;
-        padding: 15px 25px;
-        box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.3s ease;
-    }
-
-        .floating-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.4);
-        }
-
-    .btn-text {
-        display: inline;
-    }
-
     /* Empty State */
     .empty-state {
         padding: 60px 20px;
@@ -321,14 +286,6 @@
 
         .display-3 {
             font-size: 2.5rem;
-        }
-
-        .btn-text {
-            display: none;
-        }
-
-        .floating-btn {
-            padding: 15px;
         }
     }
 </style>
